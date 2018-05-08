@@ -430,7 +430,7 @@ of *Dsl.scala* even got improved when `cellTask` is inlined into
 
 `Task` in Dsl.scala is a simple vanilla continuation-passing style function, whose performance is comparable to Monix and Cats Effect.
 
-When using a direct style DSL, our !-bang notation is the fastest implementation among `for`-comprehension, Scala Async, and Scala Continuation. Especially, when performing a complex task to manipulate collections, our !-notation can be 12.5 times faster than `for` comprehension when running in current thread, and more than 3.1 times faster than `for` comprehension when running in a thread pool, despite more concise syntax of our !-notation.
+When using a direct style DSL, our !-bang notation is the fastest implementation among `for`-comprehension, Scala Async, and Scala Continuation. Especially, when performing a complex task to manipulate collections, our !-notation can be 12.5 times faster than `for` comprehension when running in current thread, and more than 3.1 times faster than `for` comprehension when running in a thread pool, despite conciser syntax that we provided.
 
 In brief, Dsl.scala provides a concise, efficient and extensible approach to perform different types of effects at once, as a replacement of monad transformers, [Eff monad](https://github.com/atnos-org/eff) and [AutoLifts](https://github.com/wheaties/AutoLifts).
 
