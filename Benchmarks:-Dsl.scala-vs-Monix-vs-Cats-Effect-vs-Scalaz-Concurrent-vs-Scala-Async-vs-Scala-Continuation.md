@@ -302,6 +302,8 @@ product from `traverseM` for Scala Future, Cats Effect, Scalaz
 Concurrent and Monix Tasks. The following code block shows the
 benchmark code for Scala Future.
 
+    // Cartesian product in Scala Future, separated to two functions
+    
     import scala.concurrent.Future
     import scalaz.std.list._
     import scalaz.std.scalaFuture._
@@ -326,6 +328,8 @@ Async nor `for` comprehension supports `traverseM`.
 
 The benchmark for *Dsl.scala* is entirely written in !-notation:
 
+    // Cartesian product in Dsl.scala, separated to two functions
+    
     def cellTask(taskX: Task[Int], taskY: Task[Int]): Task[List[Int]] = _ {
       List(!taskX, !taskY)
     }
@@ -374,6 +378,7 @@ the similar style.
     import _root_.scalaz.ListT
     import _root_.scalaz.std.scalaFuture._
     
+    // Cartesian product for Scala Future, based on \lstinline{ListT} transformer
     def listTask(rows: List[Future[Int]], columns: List[Future[Int]]): Future[List[Int]] = {
       for {
         taskX <- ListT(Future.successful(rows))
@@ -391,6 +396,7 @@ comprehension, avoiding any manual written callback functions.
 We also merged `cellTask` and `listTask` in the *Dsl.scala* version of
 benchmark:
 
+    // Cartesian product in Dsl.scala, in one function
     def listTask: Task[List[Int]] = reset {
       List(!(!Each(inputDslTasks)), !(!Each(inputDslTasks)))
     }
