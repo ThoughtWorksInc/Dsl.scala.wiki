@@ -11,6 +11,7 @@ type Task[Value] = TaskDomain !! Value
 Our benchmarks measured the performance of `Task` in Dsl.scala, along with other combination of effect system with direct style DSL, listed in the following table:
 
 <table>
+<caption>The combination of effect system and direct style DSL being benchmarked</caption>
 <thead>
 <tr>
 <th>
@@ -20,7 +21,7 @@ Effect System
 direct style DSL
 </th>
 </tr>
-</thread>
+</thead>
 <tbody>
 <tr>
 <td><a href="https://javadoc.io/page/com.thoughtworks.dsl/dsl_2.12/latest/com/thoughtworks/dsl/task$.html#Task[+A]=com.thoughtworks.dsl.task.TaskDomain!!A">Dsl.scala Task</a>, an alias of vanilla continuation-passing style functions</td>
