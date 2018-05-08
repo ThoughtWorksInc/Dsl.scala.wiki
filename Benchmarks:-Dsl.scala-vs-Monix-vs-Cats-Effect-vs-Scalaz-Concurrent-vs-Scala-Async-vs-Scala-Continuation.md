@@ -50,5 +50,20 @@ direct style DSL
 </tbody>
 </table>
 
+## The performance of recursive tasks in each effect systems
+
+The purpose of the first benchmark is to determine the performance of recursive functions in various effect system, especially when a direct style DSL is used.
+
+### The performance baseline
+
+In order to measure the performance impact due to direct style DSLs, we have to measure the performance baseline of different effect systems at first. We created some benchmarks for the most efficient implementation of a sum function in each effect system. These benchmarks perform the following computation:
+
+-   Creating a `List[X[Int]]` of 1000 tasks, where `X` is the data type
+    of task in the effect system.
+-   Performing recursive right-associated "binds" on each element to add
+    the `Int` to an accumulator, and finally produce a `X[Int]` as a
+    task of the sum result.
+-   Running the task and blocking awaiting the result.
+
 
 TODO: incomplete
