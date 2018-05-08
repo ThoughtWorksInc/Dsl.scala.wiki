@@ -426,4 +426,4 @@ When using a direct style DSL, our !-bang notation is the fastest implementation
 
 In brief, Dsl.scala provides a concise, efficient and extensible approach to perform different types of effects at once, as a replacement of monad transformers, [Eff monad](https://github.com/atnos-org/eff) and [AutoLifts](https://github.com/wheaties/AutoLifts).
 
-(The complete code of these benchmark can be found at https://github.com/ThoughtWorksInc/Dsl.scala/blob/8e7ab03/benchmarks/src/main/scala/com/thoughtworks/dsl/benchmarks.scala)
+(The source code of these benchmarks can be found at https://github.com/ThoughtWorksInc/Dsl.scala/blob/8e7ab03/benchmarks/src/main/scala/com/thoughtworks/dsl/benchmarks.scala)
