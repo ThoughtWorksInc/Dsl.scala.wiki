@@ -111,20 +111,20 @@ it.
 
 The benchmark result is shown below (larger score is better):
 
-|                            | `executedIn`     | `size` |             |                   |
-| :------------------------- | :--------------- | :----- | ----------: | :---------------- |
-| `RawSum.cats`              | `thread-pool`    | `1000` |   `799.072` | \(\pm\) `3.094`   |
-| `RawSum.cats`              | `current-thread` | `1000` | `26932.907` | \(\pm\) `845.715` |
-| `RawSum.dsl`               | `thread-pool`    | `1000` |   `729.947` | \(\pm\) `4.359`   |
-| `RawSum.dsl`               | `current-thread` | `1000` | `31161.171` | \(\pm\) `589.935` |
-| `RawSum.future`            | `thread-pool`    | `1000` |   `575.403` | \(\pm\) `3.567`   |
-| `RawSum.future`            | `current-thread` | `1000` |   `876.377` | \(\pm\) `8.525`   |
-| `RawSum.monix`             | `thread-pool`    | `1000` |   `743.340` | \(\pm\) `11.314`  |
-| `RawSum.monix`             | `current-thread` | `1000` | `55421.452` | \(\pm\) `251.530` |
-| `RawSum.scalaContinuation` | `thread-pool`    | `1000` |   `808.671` | \(\pm\) `3.917`   |
-| `RawSum.scalaContinuation` | `current-thread` | `1000` | `17391.684` | \(\pm\) `385.138` |
-| `RawSum.scalaz`            | `thread-pool`    | `1000` |   `722.743` | \(\pm\) `11.234`  |
-| `RawSum.scalaz`            | `current-thread` | `1000` | `15895.606` | \(\pm\) `235.992` |
+|                            | `executedIn`     | `size` |   `Score, ops/s`     |
+| :------------------------- | :--------------- | :----- | -------------------- |
+| `RawSum.cats`              | `thread-pool`    | `1000` |   `799.072 ±3.094`   |
+| `RawSum.cats`              | `current-thread` | `1000` | `26932.907 ±845.715` |
+| `RawSum.dsl`               | `thread-pool`    | `1000` |   `729.947 ±4.359`   |
+| `RawSum.dsl`               | `current-thread` | `1000` | `31161.171 ±589.935` |
+| `RawSum.future`            | `thread-pool`    | `1000` |   `575.403 ±3.567`   |
+| `RawSum.future`            | `current-thread` | `1000` |   `876.377 ±8.525`   |
+| `RawSum.monix`             | `thread-pool`    | `1000` |   `743.340 ±11.314`  |
+| `RawSum.monix`             | `current-thread` | `1000` | `55421.452 ±251.530` |
+| `RawSum.scalaContinuation` | `thread-pool`    | `1000` |   `808.671 ±3.917`   |
+| `RawSum.scalaContinuation` | `current-thread` | `1000` | `17391.684 ±385.138` |
+| `RawSum.scalaz`            | `thread-pool`    | `1000` |   `722.743 ±11.234`  |
+| `RawSum.scalaz`            | `current-thread` | `1000` | `15895.606 ±235.992` |
 
 The benchmark result of sum for performance
 baseline<span label="RawSum"></span>
@@ -234,38 +234,38 @@ Note that reduced sum can be implemented in either left-associated
 recursion or right-associated recursion. The above code contains
 benchmark for both cases. The benchmark result is shown below:
 
-|                                       | `executedIn`     | `size` |             |                   |
-| :------------------------------------ | :--------------- | :----- | ----------: | :---------------- |
-| `LeftAssociatedSum.cats`              | `thread-pool`    | `1000` |   `707.940` | \(\pm\) `10.497`  |
-| `LeftAssociatedSum.cats`              | `current-thread` | `1000` | `16165.442` | \(\pm\) `298.072` |
-| `LeftAssociatedSum.dsl`               | `thread-pool`    | `1000` |   `729.122` | \(\pm\) `7.492`   |
-| `LeftAssociatedSum.dsl`               | `current-thread` | `1000` | `19856.493` | \(\pm\) `386.225` |
-| `LeftAssociatedSum.future`            | `thread-pool`    | `1000` |   `339.415` | \(\pm\) `1.486`   |
-| `LeftAssociatedSum.future`            | `current-thread` | `1000` |   `410.785` | \(\pm\) `1.535`   |
-| `LeftAssociatedSum.monix`             | `thread-pool`    | `1000` |   `742.836` | \(\pm\) `9.904`   |
-| `LeftAssociatedSum.monix`             | `current-thread` | `1000` | `19976.847` | \(\pm\) `84.222`  |
-| `LeftAssociatedSum.scalaContinuation` | `thread-pool`    | `1000` |   `657.721` | \(\pm\) `9.453`   |
-| `LeftAssociatedSum.scalaContinuation` | `current-thread` | `1000` | `15103.883` | \(\pm\) `255.780` |
-| `LeftAssociatedSum.scalaz`            | `thread-pool`    | `1000` |   `670.725` | \(\pm\) `8.957`   |
-| `LeftAssociatedSum.scalaz`            | `current-thread` | `1000` |  `5113.980` | \(\pm\) `110.272` |
+|                                       | `executedIn`     | `size` |   `Score, ops/s`   |
+| :------------------------------------ | :--------------- | :----- | --------------------------- |
+| `LeftAssociatedSum.cats`              | `thread-pool`    | `1000` |   `707.940 ±10.497`  |
+| `LeftAssociatedSum.cats`              | `current-thread` | `1000` | `16165.442 ±298.072` |
+| `LeftAssociatedSum.dsl`               | `thread-pool`    | `1000` |   `729.122 ±7.492`   |
+| `LeftAssociatedSum.dsl`               | `current-thread` | `1000` | `19856.493 ±386.225` |
+| `LeftAssociatedSum.future`            | `thread-pool`    | `1000` |   `339.415 ±1.486`   |
+| `LeftAssociatedSum.future`            | `current-thread` | `1000` |   `410.785 ±1.535`   |
+| `LeftAssociatedSum.monix`             | `thread-pool`    | `1000` |   `742.836 ±9.904`   |
+| `LeftAssociatedSum.monix`             | `current-thread` | `1000` | `19976.847 ±84.222`  |
+| `LeftAssociatedSum.scalaContinuation` | `thread-pool`    | `1000` |   `657.721 ±9.453`   |
+| `LeftAssociatedSum.scalaContinuation` | `current-thread` | `1000` | `15103.883 ±255.780` |
+| `LeftAssociatedSum.scalaz`            | `thread-pool`    | `1000` |   `670.725 ±8.957`   |
+| `LeftAssociatedSum.scalaz`            | `current-thread` | `1000` |  `5113.980 ±110.272` |
 
 The benchmark result of left-associated sum in direct style
 DSLs<span label="LeftAssociatedSum"></span>
 
-|                                        | `executedIn`     | `size` |             |                   |
-| :------------------------------------- | :--------------- | :----- | ----------: | :---------------- |
-| `RightAssociatedSum.cats`              | `thread-pool`    | `1000` |   `708.441` | \(\pm\) `9.201`   |
-| `RightAssociatedSum.cats`              | `current-thread` | `1000` | `15971.331` | \(\pm\) `315.063` |
-| `RightAssociatedSum.dsl`               | `thread-pool`    | `1000` |   `758.152` | \(\pm\) `4.600`   |
-| `RightAssociatedSum.dsl`               | `current-thread` | `1000` | `22393.280` | \(\pm\) `677.752` |
-| `RightAssociatedSum.future`            | `thread-pool`    | `1000` |   `338.471` | \(\pm\) `2.188`   |
-| `RightAssociatedSum.future`            | `current-thread` | `1000` |   `405.866` | \(\pm\) `2.843`   |
-| `RightAssociatedSum.monix`             | `thread-pool`    | `1000` |   `736.533` | \(\pm\) `10.856`  |
-| `RightAssociatedSum.monix`             | `current-thread` | `1000` | `21687.351` | \(\pm\) `107.249` |
-| `RightAssociatedSum.scalaContinuation` | `thread-pool`    | `1000` |   `654.749` | \(\pm\) `7.983`   |
-| `RightAssociatedSum.scalaContinuation` | `current-thread` | `1000` | `12080.619` | \(\pm\) `274.878` |
-| `RightAssociatedSum.scalaz`            | `thread-pool`    | `1000` |   `676.180` | \(\pm\) `7.705`   |
-| `RightAssociatedSum.scalaz`            | `current-thread` | `1000` |  `7911.779` | \(\pm\) `79.296`  |
+|                                        | `executedIn`     | `size` |   `Score, ops/s`   |
+| :------------------------------------- | :--------------- | :----- | --------------------------- |
+| `RightAssociatedSum.cats`              | `thread-pool`    | `1000` |   `708.441 ±9.201`   |
+| `RightAssociatedSum.cats`              | `current-thread` | `1000` | `15971.331 ±315.063` |
+| `RightAssociatedSum.dsl`               | `thread-pool`    | `1000` |   `758.152 ±4.600`   |
+| `RightAssociatedSum.dsl`               | `current-thread` | `1000` | `22393.280 ±677.752` |
+| `RightAssociatedSum.future`            | `thread-pool`    | `1000` |   `338.471 ±2.188`   |
+| `RightAssociatedSum.future`            | `current-thread` | `1000` |   `405.866 ±2.843`   |
+| `RightAssociatedSum.monix`             | `thread-pool`    | `1000` |   `736.533 ±10.856`  |
+| `RightAssociatedSum.monix`             | `current-thread` | `1000` | `21687.351 ±107.249` |
+| `RightAssociatedSum.scalaContinuation` | `thread-pool`    | `1000` |   `654.749 ±7.983`   |
+| `RightAssociatedSum.scalaContinuation` | `current-thread` | `1000` | `12080.619 ±274.878` |
+| `RightAssociatedSum.scalaz`            | `thread-pool`    | `1000` |   `676.180 ±7.705`   |
+| `RightAssociatedSum.scalaz`            | `current-thread` | `1000` |  `7911.779 ±79.296`  |
 
 The benchmark result of right-associated sum in direct style
 DSLs<span label="RightAssociatedSum"></span>
@@ -344,18 +344,18 @@ functions for `List` do not work with Scala Continuation.
 
 The benchmark result is shown below:
 
-|                              | `executedIn`     | `size` |            |                  |
-| :--------------------------- | :--------------- | :----- | ---------: | :--------------- |
-| `RawCartesianProduct.cats`   | `thread-pool`    | `50`   |  `136.415` | \(\pm\) `1.939`  |
-| `RawCartesianProduct.cats`   | `current-thread` | `50`   | `1346.874` | \(\pm\) `7.475`  |
-| `RawCartesianProduct.dsl`    | `thread-pool`    | `50`   |  `140.098` | \(\pm\) `2.062`  |
-| `RawCartesianProduct.dsl`    | `current-thread` | `50`   | `1580.876` | \(\pm\) `27.513` |
-| `RawCartesianProduct.future` | `thread-pool`    | `50`   |  `100.340` | \(\pm\) `1.894`  |
-| `RawCartesianProduct.future` | `current-thread` | `50`   |   `93.678` | \(\pm\) `1.829`  |
-| `RawCartesianProduct.monix`  | `thread-pool`    | `50`   |  `142.071` | \(\pm\) `1.299`  |
-| `RawCartesianProduct.monix`  | `current-thread` | `50`   | `1750.869` | \(\pm\) `18.365` |
-| `RawCartesianProduct.scalaz` | `thread-pool`    | `50`   |   `78.588` | \(\pm\) `0.623`  |
-| `RawCartesianProduct.scalaz` | `current-thread` | `50`   |  `357.357` | \(\pm\) `2.102`  |
+|                              | `executedIn`     | `size` |   `Score, ops/s`   |
+| :--------------------------- | :--------------- | :----- | ----------------------- |
+| `RawCartesianProduct.cats`   | `thread-pool`    | `50`   |  `136.415 ±1.939`  |
+| `RawCartesianProduct.cats`   | `current-thread` | `50`   | `1346.874 ±7.475`  |
+| `RawCartesianProduct.dsl`    | `thread-pool`    | `50`   |  `140.098 ±2.062`  |
+| `RawCartesianProduct.dsl`    | `current-thread` | `50`   | `1580.876 ±27.513` |
+| `RawCartesianProduct.future` | `thread-pool`    | `50`   |  `100.340 ±1.894`  |
+| `RawCartesianProduct.future` | `current-thread` | `50`   |   `93.678 ±1.829`  |
+| `RawCartesianProduct.monix`  | `thread-pool`    | `50`   |  `142.071 ±1.299`  |
+| `RawCartesianProduct.monix`  | `current-thread` | `50`   | `1750.869 ±18.365` |
+| `RawCartesianProduct.scalaz` | `thread-pool`    | `50`   |   `78.588 ±0.623`  |
+| `RawCartesianProduct.scalaz` | `current-thread` | `50`   |  `357.357 ±2.102`  |
 
 The benchmark result of Cartesian product for performance
 baseline<span label="RawCartesianProduct"></span>
@@ -398,16 +398,16 @@ benchmark:
 This time, Cats Effects are not benchmarked due to lack of `ListT` in
 Cats. The benchmark result are shown in Table.
 
-|                           | `executedIn`     | `size` |            |                  |
-| :------------------------ | :--------------- | :----- | ---------: | :--------------- |
-| `CartesianProduct.dsl`    | `thread-pool`    | `50`   |  `283.450` | \(\pm\) `3.042`  |
-| `CartesianProduct.dsl`    | `current-thread` | `50`   | `1884.514` | \(\pm\) `47.792` |
-| `CartesianProduct.future` | `thread-pool`    | `50`   |   `91.233` | \(\pm\) `1.333`  |
-| `CartesianProduct.future` | `current-thread` | `50`   |  `150.234` | \(\pm\) `20.396` |
-| `CartesianProduct.monix`  | `thread-pool`    | `50`   |   `28.597` | \(\pm\) `0.265`  |
-| `CartesianProduct.monix`  | `current-thread` | `50`   |  `120.068` | \(\pm\) `17.676` |
-| `CartesianProduct.scalaz` | `thread-pool`    | `50`   |   `31.110` | \(\pm\) `0.662`  |
-| `CartesianProduct.scalaz` | `current-thread` | `50`   |   `87.404` | \(\pm\) `1.734`  |
+|                           | `executedIn`     | `size` |   `Score, ops/s`    |
+| :------------------------ | :--------------- | :----- | ------------------- |
+| `CartesianProduct.dsl`    | `thread-pool`    | `50`   |  ` 283.450 ±3.042 ` |
+| `CartesianProduct.dsl`    | `current-thread` | `50`   |  `1884.514 ±47.792` |
+| `CartesianProduct.future` | `thread-pool`    | `50`   |  `  91.233 ±1.333 ` |
+| `CartesianProduct.future` | `current-thread` | `50`   |  ` 150.234 ±20.396` |
+| `CartesianProduct.monix`  | `thread-pool`    | `50`   |  `  28.597 ±0.265 ` |
+| `CartesianProduct.monix`  | `current-thread` | `50`   |  ` 120.068 ±17.676` |
+| `CartesianProduct.scalaz` | `thread-pool`    | `50`   |  `  31.110 ±0.662 ` |
+| `CartesianProduct.scalaz` | `current-thread` | `50`   |  `  87.404 ±1.734 ` |
 
 The benchmark result of Cartesian product in direct style
 DSLs<span label="CartesianProduct"></span>
