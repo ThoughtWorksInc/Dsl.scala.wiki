@@ -42,7 +42,7 @@ direct style DSL
 </tr>
 <tr>
 <td><a href="https://typelevel.org/cats-effect/datatypes/io.html">Cats effects</a></td>
-<td>v comprehension</td>
+<td><code>for</code> comprehension</td>
 </tr>
 <tr>
 <td><a href="https://javadoc.io/page/org.scalaz/scalaz-concurrent_2.12/latest/scalaz/concurrent/Task.html">Scalaz Concurrent</a></td>
