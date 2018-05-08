@@ -94,7 +94,7 @@ def loop(tasks: List[Task[Int]], accumulator: Int = 0)(callback: Int => TaskDoma
 
 However, direct style DSLs for other effect systems are not used in
 favor of raw `flatMap` calls, in case of decay of the performance.
-Listing [\[RawSum.future\]](#RawSum.future) shows the benchmark code for
+The following code block shows the benchmark code for
 Scala Futures. The code for all the other effect systems are similar to
 it.
 
@@ -109,9 +109,7 @@ it.
       }
     }
 
-The benchmark result is shown in Table [\[RawSum\]](#RawSum) (larger
-score is
-better):
+The benchmark result is shown below (larger score is better):
 
 |                            | `executedIn`     | `size` |             |                   |
 | :------------------------- | :--------------- | :----- | ----------: | :---------------- |
@@ -141,19 +139,12 @@ thread pool.
 In this section, we will present the performance impact when different
 syntax notations are introduced. For vanilla CPS functions, we added one
 more \!-notation to avoid manually passing the `callback` in the
-previous benchmark (Listing
-[\[LeftAssociatedSum.dsl\]](#LeftAssociatedSum.dsl),
-[\[RightAssociatedSum.dsl\]](#RightAssociatedSum.dsl)). For other effect
+previous benchmark. For other effect
 systems, we refactored the previous sum benchmarks to use Scala Async,
 Scala Continuation’s `@cps` annotations, and `for` comprehension,
-respectively (Listing
-[\[LeftAssociatedSum.future\]](#LeftAssociatedSum.future),
-[\[RightAssociatedSum.future\]](#RightAssociatedSum.future),
-[\[LeftAssociatedSum.scalaContinuation\]](#LeftAssociatedSum.scalaContinuation),
-[\[RightAssociatedSum.scalaContinuation\]](#RightAssociatedSum.scalaContinuation),
-[\[LeftAssociatedSum.scalaz\]](#LeftAssociatedSum.scalaz),
-[\[RightAssociatedSum.scalaz\]](#RightAssociatedSum.scalaz)).
+respectively:
 
+    // Left associated sum in Dsl.scala
     def loop(tasks: List[Task[Int]]): Task[Int] = _ {
       tasks match {
         case head :: tail =>
@@ -163,6 +154,7 @@ respectively (Listing
       }
     }
 
+    // Right associated sum in Dsl.scala
     def loop(tasks: List[Task[Int]], accumulator: Int = 0): Task[Int] = _ {
       tasks match {
         case head :: tail =>
@@ -172,6 +164,7 @@ respectively (Listing
       }
     }
 
+    // Left associated sum in Scala Future
     def loop(tasks: List[Future[Int]]): Future[Int] = async {
       tasks match {
         case head :: tail =>
@@ -181,6 +174,7 @@ respectively (Listing
       }
     }
 
+    // Right associated sum in Scala Future
     def loop(tasks: List[Future[Int]], accumulator: Int = 0): Future[Int] = async {
       tasks match {
         case head :: tail =>
@@ -190,6 +184,7 @@ respectively (Listing
       }
     }
 
+    // Left associated sum in Scala Continuation
     def loop(tasks: List[() => Int @suspendable]): Int @suspendable = {
       tasks match {
         case head :: tail =>
@@ -199,6 +194,7 @@ respectively (Listing
       }
     }
 
+    // Right associated sum in Scala Continuation
     def loop(tasks: List[() => Int @suspendable], accumulator: Int = 0): Int @suspendable = {
       tasks match {
         case head :: tail =>
@@ -208,6 +204,7 @@ respectively (Listing
       }
     }
 
+    // Left associated sum in Scalaz Concurrent
     def loop(tasks: List[Task[Int]]): Task[Int] = {
       tasks match {
         case head :: tail =>
@@ -220,6 +217,7 @@ respectively (Listing
       }
     }
 
+    // Right associated sum in Scalaz Concurrent
     def loop(tasks: List[Task[Int]], accumulator: Int = 0): Task[Int] = {
       tasks match {
         case head :: tail =>
@@ -234,9 +232,7 @@ respectively (Listing
 
 Note that reduced sum can be implemented in either left-associated
 recursion or right-associated recursion. The above code contains
-benchmark for both cases. The benchmark result is shown in Table
-[\[LeftAssociatedSum\]](#LeftAssociatedSum),
-[\[RightAssociatedSum\]](#RightAssociatedSum):
+benchmark for both cases. The benchmark result is shown below:
 
 |                                       | `executedIn`     | `size` |             |                   |
 | :------------------------------------ | :--------------- | :----- | ----------: | :---------------- |
@@ -303,8 +299,7 @@ Cartesian product of lists.
 As we did in sum benchmarks, we created some benchmarks to maximize the
 performance for Cartesian product. Our benchmarks create the Cartesian
 product from `traverseM` for Scala Future, Cats Effect, Scalaz
-Concurrent and Monix Tasks. Listing
-[\[RawCartesianPruduct.future\]](#RawCartesianPruduct.future) shows the
+Concurrent and Monix Tasks. The following code block shows the
 benchmark code for Scala Future.
 
     import scala.concurrent.Future
@@ -329,8 +324,7 @@ Scala Async or `for` comprehension is used in element-wise task
 manually written higher order function calls, because neither Scala
 Async nor `for` comprehension supports `traverseM`.
 
-The benchmark for *Dsl.scala* is entirely written in LDKs (Listing
-[\[RawCartesianPruduct.dsl\]](#RawCartesianPruduct.dsl)):
+The benchmark for *Dsl.scala* is entirely written in !-notation:
 
     def cellTask(taskX: Task[Int], taskY: Task[Int]): Task[List[Int]] = _ {
       List(!taskX, !taskY)
@@ -340,7 +334,7 @@ The benchmark for *Dsl.scala* is entirely written in LDKs (Listing
       cellTask(!Each(rows), !Each(columns))
     }
 
-The `Each` LDK is available here because it is adaptive. `Each` LDK can
+The `Each` keyword is available here because it is adaptive. `Each` keyword can
 be used in not only `List[_]` domain, but also `(_ !! Coll[_])` domain
 as long as `Coll` is a Scala collection type that supports
 `CanBuildFrom` type class.
@@ -348,8 +342,7 @@ as long as `Coll` is a Scala collection type that supports
 We didn’t benchmark Scala Continuation here because all higher ordered
 functions for `List` do not work with Scala Continuation.
 
-The benchmark result is shown in Table
-[\[RawCartesianProduct\]](#RawCartesianProduct).
+The benchmark result is shown below:
 
 |                              | `executedIn`     | `size` |            |                  |
 | :--------------------------- | :--------------- | :----- | ---------: | :--------------- |
@@ -372,8 +365,7 @@ Monix tasks, Cats Effects and vanilla CPS functions created from
 
 ### The performance of collection manipulation in direct style DSLs
 
-We then refactored the benchmarks to direct style DSLs. Listing
-[\[CartesianProduct.future\]](#CartesianProduct.future) is the code for
+We then refactored the benchmarks to direct style DSLs. The following code blocks are DSLs for
 Scala Future, written in `ListT` monad transformer provided by Scalaz.
 The benchmarks for Monix tasks, Scalaz Concurrent are also rewritten in
 the similar style.
@@ -397,15 +389,14 @@ With the help of `ListT` monad transformer, we are able to merge
 comprehension, avoiding any manual written callback functions.
 
 We also merged `cellTask` and `listTask` in the *Dsl.scala* version of
-benchmark (Listing [\[CartesianProduct.dsl\]](#CartesianProduct.dsl)).
+benchmark:
 
     def listTask: Task[List[Int]] = reset {
       List(!(!Each(inputDslTasks)), !(!Each(inputDslTasks)))
     }
 
 This time, Cats Effects are not benchmarked due to lack of `ListT` in
-Cats. The benchmark result are shown in Table
-[\[CartesianProduct\]](#CartesianProduct).
+Cats. The benchmark result are shown in Table.
 
 |                           | `executedIn`     | `size` |            |                  |
 | :------------------------ | :--------------- | :----- | ---------: | :--------------- |
