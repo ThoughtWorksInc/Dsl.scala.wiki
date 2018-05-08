@@ -7,3 +7,46 @@ type !![Domain, Value] = (Value => Domain) => Domain
 type TaskDomain = TailRec[Unit] !! Throwable
 type Task[Value] = TaskDomain !! Value
 ```
+
+Our benchmarks measured the performance of `Task` in Dsl.scala, along with other combination of effect system with direct style DSL, listed in the following table:
+
+<table>
+<thead>
+<tr>
+<th>
+Effect System
+</th>
+<th>
+direct style DSL
+</th>
+</tr>
+</thread>
+<tbody>
+<tr>
+<td>`Task`, an alias of vanilla continuation-passing style functions</td>
+<td>!-notation provided by Dsl.scala</td>
+</tr>
+<tr>
+<td>[Scala Future](https://docs.scala-lang.org/sips/completed/futures-promises.html)</td>
+<td>[Scala Async](https://github.com/scala/scala-async)</td>
+</tr>
+<tr>
+<td>[Scala Continuation](https://github.com/scala/scala-continuations) library</td>
+<td>[Scala Continuation](https://github.com/scala/scala-continuations) compiler plug-in</td>
+</tr>
+<tr>
+<td>[Monix tasks](https://monix.io/docs/2x/eval/task.html)</td>
+<td>`for` comprehension</td>
+</tr>
+<tr>
+<td>[Cats effects](https://typelevel.org/cats-effect/datatypes/io.html)</td>
+<td>`for` comprehension</td>
+</tr>
+<tr>
+<td>[Scalaz Concurrent](https://javadoc.io/page/org.scalaz/scalaz-concurrent_2.12/latest/scalaz/concurrent/Task.html)</td>
+<td>`for` comprehension</td>
+</tr>
+</tbody>
+</table>
+
+
