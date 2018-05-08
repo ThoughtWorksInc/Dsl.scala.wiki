@@ -23,11 +23,11 @@ direct style DSL
 </thread>
 <tbody>
 <tr>
-<td>[Dsl.scala Task](https://javadoc.io/page/com.thoughtworks.dsl/dsl_2.12/latest/com/thoughtworks/dsl/task$.html#Task[+A]=com.thoughtworks.dsl.task.TaskDomain!!A), an alias of vanilla continuation-passing style functions</td>
+<td><a href="https://javadoc.io/page/com.thoughtworks.dsl/dsl_2.12/latest/com/thoughtworks/dsl/task$.html#Task[+A]=com.thoughtworks.dsl.task.TaskDomain!!A">Dsl.scala Task</a>, an alias of vanilla continuation-passing style functions</td>
 <td>!-notation provided by Dsl.scala</td>
 </tr>
 <tr>
-<td>[Scala Future](https://docs.scala-lang.org/sips/completed/futures-promises.html)</td>
+<td><a href="https://docs.scala-lang.org/sips/completed/futures-promises.html">Scala Future</a></td>
 <td>[Scala Async](https://github.com/scala/scala-async)</td>
 </tr>
 <tr>
