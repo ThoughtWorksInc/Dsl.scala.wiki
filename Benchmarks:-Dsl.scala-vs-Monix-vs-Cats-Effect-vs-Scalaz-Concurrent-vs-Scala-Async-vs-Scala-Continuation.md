@@ -5,7 +5,10 @@ In spite of keywords of adapters to monads or other effect systems (see [domain.
 ``` scala
 type Continuation[Domain, Value] = (Value => Domain) => Domain
 type !![Domain, Value] = Continuation[Domain, Value]
+
 type TaskDomain = TailRec[Unit] !! Throwable
+
+// Use this `TaskDomain` as the answer type of `Task`, for the ability of tail call optimization and exception handling
 type Task[Value] = TaskDomain !! Value
 ```
 
