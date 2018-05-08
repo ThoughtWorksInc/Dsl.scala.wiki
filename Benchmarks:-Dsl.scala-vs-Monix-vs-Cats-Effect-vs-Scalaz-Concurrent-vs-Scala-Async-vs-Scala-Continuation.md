@@ -80,10 +80,11 @@ We use the !-notation to perform the `cpsApply` in *Dsl.scala*. The
 callback function to `cpsApply`:
 
 ```
+// The most efficient implementation of sum in Dsl.scala
 def loop(tasks: List[Task[Int]], accumulator: Int = 0)(callback: Int => TaskDomain): TaskDomain = {
   tasks match {
     case head :: tail =>
-      // Expand to: implicitShift(head).cpsApply(i => loop(tail, i + accumulator)(callback))
+      // The same performance as: `head.cpsApply(i => loop(tail, i + accumulator)(callback))`
       loop(tail, !head + accumulator)(callback)
     case Nil =>
       callback(accumulator)
@@ -98,6 +99,7 @@ The following code block shows the benchmark code for
 Scala Futures. The code for all the other effect systems are similar to
 it.
 
+    // The most efficient implementation of sum in Scala Futures
     def loop(tasks: List[Future[Int]], accumulator: Int = 0): Future[Int] = {
       tasks match {
         case head :: tail =>
