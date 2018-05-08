@@ -28,22 +28,22 @@ direct style DSL
 </tr>
 <tr>
 <td><a href="https://docs.scala-lang.org/sips/completed/futures-promises.html">Scala Future</a></td>
-<td>[Scala Async](https://github.com/scala/scala-async)</td>
+<td><a href="https://github.com/scala/scala-async">Scala Async</a></td>
 </tr>
 <tr>
-<td>[Scala Continuation](https://github.com/scala/scala-continuations) library</td>
-<td>[Scala Continuation](https://github.com/scala/scala-continuations) compiler plug-in</td>
+<td><a href="https://github.com/scala/scala-continuations">Scala Continuation</a> library</td>
+<td><a href="https://github.com/scala/scala-continuations">Scala Continuation</a> compiler plug-in</td>
 </tr>
 <tr>
-<td>[Monix tasks](https://monix.io/docs/2x/eval/task.html)</td>
+<td><a href="https://monix.io/docs/2x/eval/task.html">Monix tasks</a></td>
 <td><code>for</code> comprehension</td>
 </tr>
 <tr>
-<td>[Cats effects](https://typelevel.org/cats-effect/datatypes/io.html)</td>
+<td><a href="https://typelevel.org/cats-effect/datatypes/io.html">Cats effects</a></td>
 <td>v comprehension</td>
 </tr>
 <tr>
-<td>[Scalaz Concurrent](https://javadoc.io/page/org.scalaz/scalaz-concurrent_2.12/latest/scalaz/concurrent/Task.html)</td>
+<td><a href="https://javadoc.io/page/org.scalaz/scalaz-concurrent_2.12/latest/scalaz/concurrent/Task.html">Scalaz Concurrent</a></td>
 <td><code>for</code> comprehension</td>
 </tr>
 </tbody>
