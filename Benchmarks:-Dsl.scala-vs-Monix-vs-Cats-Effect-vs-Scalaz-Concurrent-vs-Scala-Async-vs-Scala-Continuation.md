@@ -23,7 +23,7 @@ direct style DSL
 </thread>
 <tbody>
 <tr>
-<td>`Task`, an alias of vanilla continuation-passing style functions</td>
+<td>[Dsl.scala Task](https://javadoc.io/page/com.thoughtworks.dsl/dsl_2.12/latest/com/thoughtworks/dsl/task$.html#Task[+A]=com.thoughtworks.dsl.task.TaskDomain!!A), an alias of vanilla continuation-passing style functions</td>
 <td>!-notation provided by Dsl.scala</td>
 </tr>
 <tr>
@@ -36,15 +36,15 @@ direct style DSL
 </tr>
 <tr>
 <td>[Monix tasks](https://monix.io/docs/2x/eval/task.html)</td>
-<td>`for` comprehension</td>
+<td><code>for</code> comprehension</td>
 </tr>
 <tr>
 <td>[Cats effects](https://typelevel.org/cats-effect/datatypes/io.html)</td>
-<td>`for` comprehension</td>
+<td>v comprehension</td>
 </tr>
 <tr>
 <td>[Scalaz Concurrent](https://javadoc.io/page/org.scalaz/scalaz-concurrent_2.12/latest/scalaz/concurrent/Task.html)</td>
-<td>`for` comprehension</td>
+<td><code>for</code> comprehension</td>
 </tr>
 </tbody>
 </table>
