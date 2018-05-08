@@ -3,7 +3,8 @@ We created some benchmarks to evaluate the computational performance of code gen
 In spite of keywords of adapters to monads or other effect systems (see [domain.cats](https://javadoc.io/page/com.thoughtworks.dsl/dsl_2.12/latest/com/thoughtworks/dsl/domains/cats$.html) and [domain.scalaz](https://javadoc.io/page/com.thoughtworks.dsl/dsl_2.12/latest/com/thoughtworks/dsl/domains/scalaz$.html)), the preferred effect system for Dsl.scala is [Task](https://javadoc.io/page/com.thoughtworks.dsl/dsl_2.12/latest/com/thoughtworks/dsl/task$.html#Task[+A]=com.thoughtworks.dsl.task.TaskDomain!!A), the type alias of vanilla continuation-passing style function, defined as:
 
 ``` scala
-type !![Domain, Value] = (Value => Domain) => Domain
+type Continuation[Domain, Value] = (Value => Domain) => Domain
+type !![Domain, Value] = Continuation[Domain, Value]
 type TaskDomain = TailRec[Unit] !! Throwable
 type Task[Value] = TaskDomain !! Value
 ```
