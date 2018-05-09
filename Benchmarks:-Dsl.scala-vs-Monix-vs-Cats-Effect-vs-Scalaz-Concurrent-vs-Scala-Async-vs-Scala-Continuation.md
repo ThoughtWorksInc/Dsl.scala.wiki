@@ -385,7 +385,7 @@ the similar style.
     import _root_.scalaz.ListT
     import _root_.scalaz.std.scalaFuture._
     
-    // Cartesian product for Scala Future, based on `ListT` transformer
+    // Cartesian product for based on `ListT` transformer, in one function
     def listTask(rows: List[Future[Int]], columns: List[Future[Int]]): Future[List[Int]] = {
       for {
         taskX <- ListT(Future.successful(rows))
