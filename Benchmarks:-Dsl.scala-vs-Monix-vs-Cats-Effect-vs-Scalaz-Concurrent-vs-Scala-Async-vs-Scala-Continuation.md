@@ -440,3 +440,71 @@ When using a direct style DSL, our !-bang notation is the fastest implementation
 In brief, Dsl.scala provides a concise, efficient and extensible approach to perform different types of effects at once, as a replacement of monad transformers, [Eff monad](https://github.com/atnos-org/eff) and [AutoLifts](https://github.com/wheaties/AutoLifts).
 
 (The source code of these benchmarks can be found at https://github.com/ThoughtWorksInc/Dsl.scala/blob/8e7ab03/benchmarks/src/main/scala/com/thoughtworks/dsl/benchmarks.scala)
+
+---
+
+## Update: Effect system benchmarks on GraalVM
+
+Recently, I reran those benchmarks on GraalVM. And this is the result (larger score is better):
+
+    Benchmark                               (executedIn)  (size)   Mode  Cnt       Score      Error  Units
+    CartesianProduct.dsl                     thread-pool      50  thrpt   25     381.073 ?    2.799  ops/s
+    CartesianProduct.dsl                  current-thread      50  thrpt   25    3804.440 ?   85.645  ops/s
+    CartesianProduct.future                  thread-pool      50  thrpt   25     429.282 ?    3.807  ops/s
+    CartesianProduct.future               current-thread      50  thrpt   25     485.513 ?   10.014  ops/s
+    CartesianProduct.monix                   thread-pool      50  thrpt   25      88.741 ?    2.505  ops/s
+    CartesianProduct.monix                current-thread      50  thrpt   25     485.425 ?   10.327  ops/s
+    CartesianProduct.scalaz                  thread-pool      50  thrpt   25      82.574 ?    2.669  ops/s
+    CartesianProduct.scalaz               current-thread      50  thrpt   25     405.065 ?   14.329  ops/s
+    LeftAssociatedSum.cats                   thread-pool    1000  thrpt   25    1202.644 ?   23.662  ops/s
+    LeftAssociatedSum.cats                current-thread    1000  thrpt   25   27250.554 ?  948.168  ops/s
+    LeftAssociatedSum.dsl                    thread-pool    1000  thrpt   25    1547.312 ?   15.828  ops/s
+    LeftAssociatedSum.dsl                 current-thread    1000  thrpt   25   42525.837 ? 1739.524  ops/s
+    LeftAssociatedSum.future                 thread-pool    1000  thrpt   25     642.385 ?   11.138  ops/s
+    LeftAssociatedSum.future              current-thread    1000  thrpt   25     766.983 ?   11.002  ops/s
+    LeftAssociatedSum.monix                  thread-pool    1000  thrpt   25     883.240 ?   15.565  ops/s
+    LeftAssociatedSum.monix               current-thread    1000  thrpt   25   21703.792 ?  451.721  ops/s
+    LeftAssociatedSum.scalaContinuation      thread-pool    1000  thrpt   25    1338.400 ?    7.799  ops/s
+    LeftAssociatedSum.scalaContinuation   current-thread    1000  thrpt   25   53880.878 ? 1116.539  ops/s
+    LeftAssociatedSum.scalaz                 thread-pool    1000  thrpt   25     847.057 ?   10.291  ops/s
+    LeftAssociatedSum.scalaz              current-thread    1000  thrpt   25    6222.248 ?  625.228  ops/s
+    RawCartesianProduct.cats                 thread-pool      50  thrpt   25     210.906 ?    2.668  ops/s
+    RawCartesianProduct.cats              current-thread      50  thrpt   25    2326.546 ?   32.516  ops/s
+    RawCartesianProduct.dsl                  thread-pool      50  thrpt   25     249.796 ?    6.692  ops/s
+    RawCartesianProduct.dsl               current-thread      50  thrpt   25    4505.705 ?   71.748  ops/s
+    RawCartesianProduct.future               thread-pool      50  thrpt   25      73.815 ?    2.765  ops/s
+    RawCartesianProduct.future            current-thread      50  thrpt   25      84.541 ?    2.742  ops/s
+    RawCartesianProduct.monix                thread-pool      50  thrpt   25     159.687 ?    3.617  ops/s
+    RawCartesianProduct.monix             current-thread      50  thrpt   25    2834.124 ?   64.134  ops/s
+    RawCartesianProduct.scalaz               thread-pool      50  thrpt   25     111.042 ?    3.088  ops/s
+    RawCartesianProduct.scalaz            current-thread      50  thrpt   25     686.909 ?   18.852  ops/s
+    RawSum.cats                              thread-pool    1000  thrpt   25    1425.520 ?   24.974  ops/s
+    RawSum.cats                           current-thread    1000  thrpt   25   62939.245 ?  896.369  ops/s
+    RawSum.dsl                               thread-pool    1000  thrpt   25    1728.368 ?   15.419  ops/s
+    RawSum.dsl                            current-thread    1000  thrpt   25   90190.665 ? 1347.352  ops/s
+    RawSum.future                            thread-pool    1000  thrpt   25    1105.385 ?   10.313  ops/s
+    RawSum.future                         current-thread    1000  thrpt   25    1665.301 ?   20.220  ops/s
+    RawSum.monix                             thread-pool    1000  thrpt   25    1054.701 ?   12.500  ops/s
+    RawSum.monix                          current-thread    1000  thrpt   25   64029.761 ? 1010.878  ops/s
+    RawSum.scalaContinuation                 thread-pool    1000  thrpt   25    1603.568 ?   25.196  ops/s
+    RawSum.scalaContinuation              current-thread    1000  thrpt   25  118392.309 ? 2401.650  ops/s
+    RawSum.scalaz                            thread-pool    1000  thrpt   25    1162.216 ?   24.588  ops/s
+    RawSum.scalaz                         current-thread    1000  thrpt   25   36355.420 ?  967.373  ops/s
+    RightAssociatedSum.cats                  thread-pool    1000  thrpt   25    1222.784 ?    7.624  ops/s
+    RightAssociatedSum.cats               current-thread    1000  thrpt   25   28149.466 ?  421.281  ops/s
+    RightAssociatedSum.dsl                   thread-pool    1000  thrpt   25    1581.496 ?   10.579  ops/s
+    RightAssociatedSum.dsl                current-thread    1000  thrpt   25   52651.555 ? 2381.584  ops/s
+    RightAssociatedSum.future                thread-pool    1000  thrpt   25     641.212 ?    4.255  ops/s
+    RightAssociatedSum.future             current-thread    1000  thrpt   25     786.968 ?   18.144  ops/s
+    RightAssociatedSum.monix                 thread-pool    1000  thrpt   25     915.910 ?   13.983  ops/s
+    RightAssociatedSum.monix              current-thread    1000  thrpt   25   25382.029 ?  455.675  ops/s
+    RightAssociatedSum.scalaContinuation     thread-pool    1000  thrpt   25    1317.374 ?   10.588  ops/s
+    RightAssociatedSum.scalaContinuation  current-thread    1000  thrpt   25   53417.944 ?  592.979  ops/s
+    RightAssociatedSum.scalaz                thread-pool    1000  thrpt   25     871.240 ?   10.063  ops/s
+    RightAssociatedSum.scalaz             current-thread    1000  thrpt   25   11928.049 ?  281.798  ops/s
+
+All benchmarks got improved on GraalVM in comparison to OpenJDK. However, for those case class based effect systems, including Monix, Cats Effects and Scalaz Concurrent, the performance improvement is relatively small. While, for those CPS function based effect systems, including Scala Continuations and Dsl.scala, the performance improvement is huge.
+
+The difference between Scala Continuations and Dsl.scala is tail call optimization. Dsl.scala internally uses the trampoline technology on !-notation; Scala Continuations performs stack-unsafe calls.
+
+Those case classes in Monix/Cats Effects/Scalaz can improve performance for OpenJDK by avoiding megamorphic calls. However, this benchmark suggests that any case classes other than `Async` are unnecessary in the future, since the pattern matching on case classes actually prevents GraalVM from further optimization.
